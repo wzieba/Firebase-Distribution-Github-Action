@@ -10,4 +10,3 @@ RUN apk update \
 RUN chmod +x /app/entrypoint.sh
 
 ENTRYPOINT [ "/app/entrypoint.sh" ]
-

@@ -33,9 +33,16 @@ inputs:
     description: 'Flag that can included to print verbose log output.'
     required: false
     default: false
+outputs:
+  FIREBASE_CONSOLE_URI:
+    description: 'Link to uploaded release in the Firebase console'
+  TESTING_URI:
+    description: 'Link to share release with testers who have access'
+  BINARY_DOWNLOAD_URI:
+    description: 'Link to download the release binary (expires in 1 hour)'
 branding:
   color: 'orange'
   icon: 'send'
 runs:
   using: 'docker'
-  image: docker://ghcr.io/wzieba/firebase-distribution-github-action:sha-344aa66
+  image: 'Dockerfile'

@@ -84,6 +84,15 @@ jobs:
           releaseNotesFile: README.md
           file: ApiDemos-debug.apk
           serviceCredentialsFileContent: ${{ secrets.CREDENTIAL_FILE_CONTENT }}
+      - name: Upload artifact to Firebase Distribution using release notes param which start with -
+        uses: ./
+        with:
+          appId: ${{secrets.FIREBASE_APP_ID}}
+          groups: Testers
+          releaseNotes: "- Some new feature"
+          file: ApiDemos-debug.apk
+          debug: true
+          serviceCredentialsFileContent: ${{ secrets.CREDENTIAL_FILE_CONTENT }}
       - name: Failure during upload should set failure in action step
         id: fail_check
         uses: ./

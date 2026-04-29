@@ -35,14 +35,21 @@ if [ -n "${INPUT_TOKEN}" ] ; then
     export FIREBASE_TOKEN="${INPUT_TOKEN}"
 fi
 
+RELEASE_NOTES_ARGS=()
+if [[ -n "$RELEASE_NOTES" ]]; then
+    RELEASE_NOTES_ARGS+=(--release-notes "$RELEASE_NOTES")
+fi
+if [[ -n "$RELEASE_NOTES_FILE" ]]; then
+    RELEASE_NOTES_ARGS+=(--release-notes-file "$RELEASE_NOTES_FILE")
+fi
+
 firebase \
         appdistribution:distribute \
         "$INPUT_FILE" \
         --app "$INPUT_APPID" \
         --groups "$INPUT_GROUPS" \
         --testers "$INPUT_TESTERS" \
-        ${RELEASE_NOTES:+ --release-notes "${RELEASE_NOTES}"} \
-        ${INPUT_RELEASENOTESFILE:+ --release-notes-file "${RELEASE_NOTES_FILE}"} \
+        "${RELEASE_NOTES_ARGS[@]}" \
 	$( (( $INPUT_DEBUG )) && printf %s '--debug' ) |
 {
     while read -r line; do
